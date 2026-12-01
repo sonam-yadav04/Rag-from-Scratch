@@ -1,0 +1,30 @@
+from app.retrieval.retriever import retrieve
+from app.retrieval.fusion import reciprocal_rank_fusion
+from app.retrieval.bm25 import BM25Retriever
+from app.ingestion.models import Chunk
+
+def hybrid_retriever(
+    question:str,
+    bm25_retriever:BM25Retriever,
+    dense_k:int = 10,
+    bm25_k :int=10,
+    final_k:int = 5
+    
+)->list[dict]:
+    # Step 1: Dense vector retrieval
+    dense_res = retrieve(question=question, k=dense_k, min_score=0.30)
+    
+    # Step 2: Convert dense chunks into dictionaries
+    dense_res = [
+        {
+            "id":(
+                f"{Chunk.score}_page{Chunk.page}"
+                f"_chunk{Chunk.chunk_index}"
+            ),
+            "text":Chunk.text,
+            "source":Chunk.source,
+            "page":Chunk.page,
+            "index":Chunk.chunk_index
+        }
+    ]
+    
