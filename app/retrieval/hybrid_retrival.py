@@ -24,7 +24,25 @@ def hybrid_retriever(
             "text":Chunk.text,
             "source":Chunk.source,
             "page":Chunk.page,
-            "index":Chunk.chunk_index
+            "index":Chunk.chunk_index,
         }
+        for chunk in dense_res
     ]
+   #   Step 3: BM25 retrieval
+   
+    BM25_res = BM25Retriever.search(query=question,k=bm25_k )
+    
+    #combine using RRF
+     # Step 4: Combine rankings using RRF
+   
+    fused_res = reciprocal_rank_fusion(
+        [dense_res,BM25_res]
+        
+    ) 
+    
+    #return final top_k =5 chuks
+    return fused_res  
+   
+   
+   
     
