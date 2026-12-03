@@ -15,12 +15,15 @@ def retrieve(
     """Return up to k chunks scoring at least min_score, best first. May return []."""
     if k <= 0:
         raise ValueError("k must be positive")
-    
+    try:
+        float(min_score)
+    except (ValueError, TypeError):
+        raise ValueError("min_score must be a number")
     query_vector = embed_query(question)   # raises on an empty question
     hits = search(query_vector, k=k, where=where)
 
     return [
-        Chunk(h["text"], h["source"], h["page"], h["chunk_index"], round(h["score"], 4))
+        Chunk(h["text"], h["source"], h["page"], h["chunk_index"])
         for h in hits
         if h["score"] >= min_score
     ]
