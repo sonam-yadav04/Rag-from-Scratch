@@ -24,7 +24,7 @@ def hybrid_retriever(
             "text":chunk.text,
             "source":chunk.source,
             "page":chunk.page,
-            "index":chunk.chunk_index,
+            "chunk_index":chunk.chunk_index,
         }
         for chunk in dense_res
     ]
