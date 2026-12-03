@@ -34,7 +34,7 @@ def clean_pdf(path: str):
     return cleaned_pages
 
 if __name__ == "__main__":
-    result = clean_pdf("data/documents/resume.pdf")
+    result = clean_pdf("data/documents/Lashvae_Interview_Prep.pdf")
     print(f"Successfully cleaned {len(result)} pages")
 
     for page in result:
