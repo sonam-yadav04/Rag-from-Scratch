@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-MODEL_NAME = "llama-3.1-8b-instant"
+MODEL_NAME = "openai/gpt-oss-20b"
 
 _client = None
 
@@ -40,7 +40,7 @@ def generate_answer(context:str, question:str)->str:
        clearly say that you don't have enough information.
     4. Give clear and concise answers.
     """
-    user_prompt = f""""
+    user_prompt = f"""
     Context:
     {context}
     Question:
