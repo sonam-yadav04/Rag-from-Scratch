@@ -9,3 +9,5 @@ __pycache__
 
 .exe
 chroma_db/
+
+data/documents/*.pdf
