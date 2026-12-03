@@ -3,18 +3,18 @@ from app.retrieval.bm25 import BM25Retriever
 documents = [
     {
         "text": "I developed backend APIs using Python and FastAPI.",
-        "source": "resume.pdf",
+        "source": "Lashvae_Interview_Prep.pdf",
         "page": 1
     },
     {
         "text": "I used React and TypeScript to build frontend applications.",
-        "source": "resume.pdf",
+        "source": "Lashvae_Interview_Prep.pdf",
         "page": 2
     },
     {
         "text": "Redis was used for caching in the backend application.",
-        "source": "project.pdf",
-        "page": 1
+        "source": "Lashvae_Interview_Prep.pdf",
+        "page": 3
     },
    
 ]
