@@ -39,7 +39,7 @@ def load_pdf(path):
     return pages  
 
 if __name__ == "__main__":
-    result = load_pdf("data/documents/resume.pdf")
+    result = load_pdf("data/documents/Lashvae_Interview_Prep.pdf")
     print("pdf loaded successfully")
     print(f"Loaded {len(result)} pages")
     print(result[0].source, result[0].page)
